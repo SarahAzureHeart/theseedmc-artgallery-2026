@@ -1,1 +1,2 @@
-const ringo1216 = [];
+
+const ringo1216  {
