@@ -8,7 +8,7 @@ const lean9680 = [
     size: "1x1",
     dateAdded: "2026-12-6",
     categories: ["Character"],
-    transparent: false
+    transparent: true
   },
   {
     image: "images/lean9680 (art by lean)/meatslab.png",
