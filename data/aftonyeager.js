@@ -1,2 +1,2 @@
 
-const aftonyeager =  {
+const aftonyeager = [];
