@@ -122,10 +122,6 @@ function renderGallery(list) {
     card.className = "card";
 
     const status = art.status || "active";
-
-    const transparencyLabel = art.transparent
-            ? "Transparent"
-            : "Not transparent";
     
     card.innerHTML = `
       <img src="${art.image}">
