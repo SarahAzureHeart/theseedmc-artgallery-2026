@@ -1,2 +1,2 @@
 
-const pinkphyriz = [
+const pinkphyriz = [];
