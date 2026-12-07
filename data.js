@@ -1,17 +1,47 @@
 const maparts = [
 
-  // ==========================
-  // ===== Template ====
-  // ==========================
+// ==========================
+// ===== Bunnypoop1330 ====
+// ==========================
   {
-    image: "images/REPLACEME.png",
-    title: "REPLACEME",
-    artist: "REPLACEME",
-    warp: "/warp REPLACEME",
+    image: "images/blooming-cc.png",
+    title: "Blooming CC",
+    artist: "Bunnypoop1330",
+    warp: "/warp candy shop",
     size: "1x1",
-    dateAdded: "2025-12-29",
-    categories: ["Server", "Utility"],
+    dateAdded: "2026-12-6",
+    categories: ["Animals", "Bunny"],
     transparent: false
+  },
+  {
+    image: "images/judgemental-leo.png",
+    title: "Judgemental Leo",
+    artist: "Bunnypoop1330",
+    warp: "/warp candy shop",
+    size: "1x1",
+    dateAdded: "2026-12-6",
+    categories: ["Animals", "Bunny"],
+    transparent: true
+  },
+  {
+    image: "images/pretty-cc.png",
+    title: "Pretty CC",
+    artist: "Bunnypoop1330",
+    warp: "/warp candy shop",
+    size: "1x1",
+    dateAdded: "2026-12-6",
+    categories: ["Animals", "Bunny"],
+    transparent: true
+  },
+  {
+    image: "images/screaming-willow.png",
+    title: "Screaming Willow",
+    artist: "Bunnypoop1330",
+    warp: "/warp candy shop",
+    size: "1x1",
+    dateAdded: "2026-12-6",
+    categories: ["Animals", "Bunny"],
+    transparent: true
   },
 // ==========================
 // ===== Artist Name ========
