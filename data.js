@@ -1,25 +1,25 @@
 // ===== MAPART COLLECTIONS =====
 const maparts = [
-  ...aftonyeager
-  ...agentpsyduck007
-  ...bunnypoop1330
-  ...buttergum3662
-  ...c0rr0sivep33
-  ...dionysus27
-  ...justtobesure
-  ...lean9680
-  ...legoewok
-  ...pinkphyriz
-  ...ringo1216
-  ...sarahazureheart
-  ...squidwarrior25
-  ...stained__glass
-  ...stanmanent
-  ...steven_art_
-  ...stillnotlydia
-  ...susth
-  ...thor_jacob9999
-  ...turbo_king
+  ...aftonyeager,
+  ...agentpsyduck007,
+  ...bunnypoop1330,
+  ...buttergum3662,
+  ...c0rr0sivep33,
+  ...dionysus27,
+  ...justtobesure,
+  ...lean9680,
+  ...legoewok,
+  ...pinkphyriz,
+  ...ringo1216,
+  ...sarahazureheart,
+  ...squidwarrior25,
+  ...stained__glass,
+  ...stanmanent,
+  ...steven_art_,
+  ...stillnotlydia,
+  ...susth,
+  ...thor_jacob9999,
+  ...turbo_king,
   ...whenrat2
 ];
 
