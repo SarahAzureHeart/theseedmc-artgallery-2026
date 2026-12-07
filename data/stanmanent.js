@@ -1,2 +1,2 @@
 
-const stanmanent = [
+const stanmanent = [];
