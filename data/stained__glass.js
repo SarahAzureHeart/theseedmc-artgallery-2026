@@ -1,1 +1,2 @@
-const stained__glass = [];
+
+const stained__glass  {
