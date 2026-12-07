@@ -1,2 +1,2 @@
 
-const steven_art_ =  {
+const steven_art_ = [];
