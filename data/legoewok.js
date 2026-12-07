@@ -1,1 +1,2 @@
-const legoewok = [];
+
+const legoewok  {
