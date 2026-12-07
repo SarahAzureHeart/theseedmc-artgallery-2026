@@ -1,1 +1,2 @@
-const lean9680= [];
+
+const lean9680  {
