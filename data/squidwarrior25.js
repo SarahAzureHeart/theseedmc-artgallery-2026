@@ -1,2 +1,2 @@
 
-const squidwarrior25  {
+const squidwarrior25 = [
