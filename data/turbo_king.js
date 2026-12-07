@@ -1,2 +1,2 @@
 
-const turbo_king  {
+const turbo_king = [
