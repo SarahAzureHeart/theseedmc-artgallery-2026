@@ -1,1 +1,1 @@
-const agentpsyduck007 = [];
+const agentpsyduck007  {
