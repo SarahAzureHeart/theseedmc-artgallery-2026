@@ -1,1 +1,2 @@
-const whenrat2 = [];
+
+const whenrat2  {
