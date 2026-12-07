@@ -122,7 +122,12 @@ function renderGallery(list) {
     card.className = "card";
 
     const status = art.status || "active";
-    
+
+    // ===== TRANSPARENCY LABEL =====
+    const transparencyLabel = art.transparent
+      ? "Transparent"
+      : "Not transparent";
+
     card.innerHTML = `
       <img src="${art.image}">
       <div class="card-content">
@@ -134,6 +139,7 @@ function renderGallery(list) {
           ${status === "expired" ? "<span style='color:red;'> (expired)</span>" : ""}
         </p>
         <p><strong>Size:</strong> ${art.size}</p>
+        <p><strong>Background:</strong> ${transparencyLabel}</p>
         <p><strong>Category:</strong> ${(art.categories || []).join(", ")}</p>
       </div>
     `;
