@@ -1,2 +1,2 @@
 
-const thor_jacob9999 = [
+const thor_jacob9999 = [];
