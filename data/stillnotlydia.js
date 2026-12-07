@@ -1,2 +1,2 @@
 
-const stillnotlydia = [
+const stillnotlydia = [];
