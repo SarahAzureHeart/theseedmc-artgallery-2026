@@ -4,7 +4,7 @@ const maparts = [
 // ===== Bunnypoop1330 ====
 // ==========================
   {
-    image: "images/Bunnypoop1330/blooming-cc.png",
+    image: "images/Bunnypoop1330 (candy shop)/blooming-cc.png",
     title: "Blooming CC",
     artist: "Bunnypoop1330",
     warp: "/warp candy shop",
@@ -14,7 +14,7 @@ const maparts = [
     transparent: false
   },
   {
-    image: "images/Bunnypoop1330/judgemental-leo.png",
+    image: "images/Bunnypoop1330 (candy shop)/judgemental-leo.png",
     title: "Judgemental Leo",
     artist: "Bunnypoop1330",
     warp: "/warp candy shop",
@@ -24,7 +24,7 @@ const maparts = [
     transparent: true
   },
   {
-    image: "images/Bunnypoop1330/pretty-cc.png",
+    image: "images/Bunnypoop1330 (candy shop)/pretty-cc.png",
     title: "Pretty CC",
     artist: "Bunnypoop1330",
     warp: "/warp candy shop",
@@ -34,7 +34,7 @@ const maparts = [
     transparent: true
   },
   {
-    image: "images/Bunnypoop1330/screaming-willow.png",
+    image: "images/Bunnypoop1330 (candy shop)/screaming-willow.png",
     title: "Screaming Willow",
     artist: "Bunnypoop1330",
     warp: "/warp candy shop",
