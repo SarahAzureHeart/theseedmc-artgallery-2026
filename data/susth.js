@@ -1,2 +1,2 @@
 
-const susth  {
+const susth = [
