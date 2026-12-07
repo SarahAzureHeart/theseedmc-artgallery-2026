@@ -1,4 +1,6 @@
-const c0rr0sivep33 = [{
+const c0rr0sivep33 = [
+    
+{
     image: "images/c0rr0sivep33 (map art by corro)/untitled-001-corro.png",
     title: "Untitled #001",
     artist: "c0rr0sivep33",
