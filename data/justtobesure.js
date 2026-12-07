@@ -1,2 +1,2 @@
 
-const justtobesure = [
+const justtobesure [];
