@@ -51,7 +51,7 @@ const ringo1216 = [
     transparent: true
   },
   {
-    image: "images/Ringo1216 (mapart by ringo)/prehistorc-party.png",
+    image: "images/Ringo1216 (mapart by ringo)/prehistoric-party.png",
     title: "Prehistoric Party",
     artist: "Ringo1216",
     warp: "/warp mapart by ringo",
