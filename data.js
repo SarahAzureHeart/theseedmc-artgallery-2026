@@ -212,3 +212,28 @@ renderGallery(maparts);
 
 // ===== LIGHTBOX =====
 lightbox.onclick = () => lightbox.classList.remove("show");
+
+// ===== LIGHT / DARK MODE =====
+const themeToggle = document.getElementById("themeToggle");
+
+// Load saved theme
+let currentTheme = localStorage.getItem("galleryTheme") || "light";
+
+document.documentElement.setAttribute("data-theme", currentTheme);
+
+function updateThemeButton() {
+  themeToggle.textContent =
+    currentTheme === "dark" ? "☀️ Light Mode" : "🌙 Dark Mode";
+}
+
+updateThemeButton();
+
+themeToggle.onclick = () => {
+  currentTheme = currentTheme === "dark" ? "light" : "dark";
+
+  document.documentElement.setAttribute("data-theme", currentTheme);
+
+  localStorage.setItem("galleryTheme", currentTheme);
+
+  updateThemeButton();
+};
