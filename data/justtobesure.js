@@ -6,7 +6,7 @@ const justtobesure = [
     warp: "/warp mapart by suri",
     size: "1x1",
     dateAdded: "2026-12-6",
-    categories: ["Animals"],
+    categories: ["Animals", "Cat"],
     transparent: false
   },
   {
@@ -26,7 +26,7 @@ const justtobesure = [
     warp: "/warp mapart by suri",
     size: "1x1",
     dateAdded: "2026-12-6",
-    categories: ["Animals"],
+    categories: ["Animals", "Deer"],
     transparent: false
   },
   {
@@ -34,9 +34,9 @@ const justtobesure = [
     title: "Final Battle",
     artist: "JustToBeSure",
     warp: "/warp mapart by suri",
-    size: "1x1",
+    size: "1x2",
     dateAdded: "2026-12-6",
-    categories: ["Fantasy"],
+    categories: ["Anime", "Avatar"],
     transparent: false
   },
   {
@@ -46,7 +46,7 @@ const justtobesure = [
     warp: "/warp mapart by suri",
     size: "1x1",
     dateAdded: "2026-12-6",
-    categories: ["Horror", "Halloween"],
+    categories: ["Horror"],
     transparent: false
   },
   {
@@ -56,7 +56,7 @@ const justtobesure = [
     warp: "/warp mapart by suri",
     size: "1x1",
     dateAdded: "2026-12-6",
-    categories: ["Horror", "Halloween"],
+    categories: ["Horror"],
     transparent: false
   },
   {
@@ -64,9 +64,9 @@ const justtobesure = [
     title: "Leaves from the Vine",
     artist: "JustToBeSure",
     warp: "/warp mapart by suri",
-    size: "1x1",
+    size: "2x3",
     dateAdded: "2026-12-6",
-    categories: ["Music", "Anime"],
+    categories: ["Anime", "Avatar"],
     transparent: false
   },
   {
@@ -76,7 +76,7 @@ const justtobesure = [
     warp: "/warp mapart by suri",
     size: "1x1",
     dateAdded: "2026-12-6",
-    categories: ["Animals", "Cute"],
+    categories: ["Animals", "Cat"],
     transparent: false
   },
   {
@@ -96,7 +96,7 @@ const justtobesure = [
     warp: "/warp mapart by suri",
     size: "1x1",
     dateAdded: "2026-12-6",
-    categories: ["Nature", "Fantasy"],
+    categories: ["Nature", "Ocean"],
     transparent: false
   },
   {
@@ -106,17 +106,17 @@ const justtobesure = [
     warp: "/warp mapart by suri",
     size: "1x1",
     dateAdded: "2026-12-6",
-    categories: ["Halloween", "Horror"],
+    categories: ["Horror"],
     transparent: false
   },
   {
     image: "images/JustToBeSure (mapart by suri)/tui-and-la.png",
-    title: "Tui and La",
+    title: "Tui & La",
     artist: "JustToBeSure",
     warp: "/warp mapart by suri",
     size: "1x1",
     dateAdded: "2026-12-6",
-    categories: ["Anime", "Animals"],
+    categories: ["Anime", "Avatar"],
     transparent: false
   },
   {
@@ -127,6 +127,6 @@ const justtobesure = [
     size: "1x1",
     dateAdded: "2026-12-6",
     categories: ["Misc"],
-    transparent: false
+    transparent: true
   }
 ];
