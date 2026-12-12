@@ -1,23 +1,23 @@
 
 const turbo_king = [
   {
-    image: "images/ArtistName/mapart-filename.png",
-    title: "Mapart Title",
-    artist: "ArtistName",
-    warp: "/warp name",
+    image: "images/Turbo_King (mapart by turbo)/untitled-1-turbo.png",
+    title: "Untitled #001",
+    artist: "Turbo_King",
+    warp: "/warp mapart by turbo",
     size: "1x1",
     dateAdded: "2026-12-6",
-    categories: ["Category"],
+    categories: ["Minecraft", "Food"],
     transparent: false
   },
   {
-    image: "images/ArtistName/another-mapart.png",
-    title: "Another Mapart",
-    artist: "ArtistName",
-    warp: "/warp name",
+    image: "images/Turbo_King (mapart by turbo)/untitled-2-turbo.png",
+    title: "Untitled #002",
+    artist: "Turbo_King",
+    warp: "/warp mapart by turbo",
     size: "1x1",
     dateAdded: "2026-12-6",
-    categories: ["Category"],
+    categories: ["Misc"],
     transparent: true
   }
 ];
