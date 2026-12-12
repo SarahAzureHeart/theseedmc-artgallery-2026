@@ -69,5 +69,5 @@ const agentpsyduck007 = [
     dateAdded: "2026-12-6",
     categories: ["Animals", "Cat"],
     transparent: false
-  },
+  }
 ];
