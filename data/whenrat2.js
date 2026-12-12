@@ -1,23 +1,23 @@
 
 const whenrat2 = [
   {
-    image: "images/ArtistName/mapart-filename.png",
-    title: "Mapart Title",
-    artist: "ArtistName",
-    warp: "/warp name",
+    image: "images/Whenrat2 (mapart by fizz and pig)/mint-chocolate-chip.png",
+    title: "Mint Chocolate Chip",
+    artist: "Whenrat2",
+    warp: "/warp mapart by fizz and pig",
     size: "1x1",
     dateAdded: "2026-12-6",
-    categories: ["Category"],
+    categories: ["Food"],
     transparent: false
   },
   {
-    image: "images/ArtistName/another-mapart.png",
-    title: "Another Mapart",
-    artist: "ArtistName",
-    warp: "/warp name",
+    image: "images/Whenrat2 (mapart by fizz and pig)/sexy-pig.png",
+    title: "Sexy Pig",
+    artist: "Whenrat2",
+    warp: "/warp mapart by fizz and pig",
     size: "1x1",
     dateAdded: "2026-12-6",
-    categories: ["Category"],
-    transparent: true
+    categories: ["Misc"],
+    transparent: false
   }
 ];
