@@ -1,23 +1,23 @@
 
 const pinkphyriz = [
   {
-    image: "images/ArtistName/mapart-filename.png",
-    title: "Mapart Title",
-    artist: "ArtistName",
-    warp: "/warp name",
+    image: "images/pinkphyriz (mapart by pinkphyriz)/2026-12-06_15.18.53.png",
+    title: "Untitled #001",
+    artist: "pinkphyriz",
+    warp: "/warp mapart by pinkphyriz",
     size: "1x1",
     dateAdded: "2026-12-6",
-    categories: ["Category"],
+    categories: ["Insects"],
     transparent: false
   },
   {
-    image: "images/ArtistName/another-mapart.png",
-    title: "Another Mapart",
-    artist: "ArtistName",
-    warp: "/warp name",
+    image: "images/pinkphyriz (mapart by pinkphyriz)/2026-12-06_15.18.57.png",
+    title: "Untitled #002",
+    artist: "pinkphyriz",
+    warp: "/warp mapart by pinkphyriz",
     size: "1x1",
     dateAdded: "2026-12-6",
-    categories: ["Category"],
-    transparent: true
+    categories: ["Animals", "Wolf"],
+    transparent: false
   }
 ];
