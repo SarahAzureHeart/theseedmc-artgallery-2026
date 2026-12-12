@@ -29,5 +29,5 @@ const stanmanent = [
     dateAdded: "2026-12-6",
     categories: ["Anime", "Attack On Titan"],
     transparent: false
-  },
+  }
 ];
