@@ -46,7 +46,7 @@ const dionysus27 = [
     warp: "/warp mapart at mythos",
     size: "1x1",
     dateAdded: "2026-12-6",
-    categories: ["Horror, Character"],
+    categories: ["Horror", "Character"],
     transparent: false
   },
   {
