@@ -1,23 +1,23 @@
 
 const squidwarrior25 = [
   {
-    image: "images/ArtistName/mapart-filename.png",
-    title: "Mapart Title",
-    artist: "ArtistName",
-    warp: "/warp name",
+    image: "images/squidwarrior25 (mapart by bread)/untitled-1-bread.png",
+    title: "Untitled #001",
+    artist: "squidwarrior25",
+    warp: "/warp mapart by bread",
     size: "1x1",
     dateAdded: "2026-12-6",
-    categories: ["Category"],
-    transparent: false
+    categories: ["Food", "Bakery"],
+    transparent: true
   },
   {
-    image: "images/ArtistName/another-mapart.png",
-    title: "Another Mapart",
-    artist: "ArtistName",
-    warp: "/warp name",
+    image: "images/squidwarrior25 (mapart by bread)/untitled-2-bread.png",
+    title: "Untitled #002",
+    artist: "squidwarrior25",
+    warp: "/warp mapart by bread",
     size: "1x1",
     dateAdded: "2026-12-6",
-    categories: ["Category"],
+    categories: ["Food", "Bakery"],
     transparent: true
   }
 ];
