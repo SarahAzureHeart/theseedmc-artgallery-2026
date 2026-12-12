@@ -1,23 +1,13 @@
 
 const steven_art_ = [
   {
-    image: "images/ArtistName/mapart-filename.png",
-    title: "Mapart Title",
-    artist: "ArtistName",
-    warp: "/warp name",
-    size: "1x1",
+    image: "images/steven_art_ (mapart by fizz and pig)/deer-moose.png",
+    title: "Deer Moose",
+    artist: "steven_art_",
+    warp: "/warp mapart by fizz and pig",
+    size: "1x2",
     dateAdded: "2026-12-6",
-    categories: ["Category"],
+    categories: ["Animals", "Deer", "Moose""],
     transparent: false
   },
-  {
-    image: "images/ArtistName/another-mapart.png",
-    title: "Another Mapart",
-    artist: "ArtistName",
-    warp: "/warp name",
-    size: "1x1",
-    dateAdded: "2026-12-6",
-    categories: ["Category"],
-    transparent: true
-  }
 ];
