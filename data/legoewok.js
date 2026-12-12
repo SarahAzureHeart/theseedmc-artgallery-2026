@@ -1,23 +1,23 @@
 
 const legoewok = [
   {
-    image: "images/ArtistName/mapart-filename.png",
-    title: "Mapart Title",
-    artist: "ArtistName",
-    warp: "/warp name",
+    image: "images/LegoEwok (mapart illusions)/untitled-1-ewok.png",
+    title: "Untitled #001",
+    artist: "LegoEwok",
+    warp: "/warp mapart illusions",
     size: "1x1",
     dateAdded: "2026-12-6",
-    categories: ["Category"],
+    categories: ["Illusions"],
     transparent: false
   },
   {
-    image: "images/ArtistName/another-mapart.png",
-    title: "Another Mapart",
-    artist: "ArtistName",
-    warp: "/warp name",
+    image: "images/LegoEwok (mapart illusions)/untitled-2-ewok.png",
+    title: "Untitled #002",
+    artist: "LegoEwok",
+    warp: "/warp mapart illusions",
     size: "1x1",
     dateAdded: "2026-12-6",
-    categories: ["Category"],
-    transparent: true
+    categories: ["Illusions"],
+    transparent: false
   }
 ];
