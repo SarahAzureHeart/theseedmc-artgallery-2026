@@ -1,23 +1,33 @@
 
 const stained__glass = [
   {
-    image: "images/ArtistName/mapart-filename.png",
-    title: "Mapart Title",
-    artist: "ArtistName",
-    warp: "/warp name",
+    image: "images/stained__glass (mapart by kenna)/frog-and-toad.png",
+    title: "Frog and Toad",
+    artist: "stained__glass",
+    warp: "/warp mapart by kenna",
     size: "1x1",
     dateAdded: "2026-12-6",
-    categories: ["Category"],
+    categories: ["Animals", "Frog", "Toad"],
     transparent: false
   },
   {
-    image: "images/ArtistName/another-mapart.png",
-    title: "Another Mapart",
-    artist: "ArtistName",
-    warp: "/warp name",
+    image: "images/stained__glass (mapart by kenna)/pig.png",
+    title: "Pig",
+    artist: "stained__glass",
+    warp: "/warp mapart by kenna",
     size: "1x1",
     dateAdded: "2026-12-6",
-    categories: ["Category"],
-    transparent: true
-  }
+    categories: ["Misc"],
+    transparent: false
+  },
+  {
+    image: "images/stained__glass (mapart by kenna)/pixies.png",
+    title: "Pixies",
+    artist: "stained__glass",
+    warp: "/warp mapart by kenna",
+    size: "1x1",
+    dateAdded: "2026-12-6",
+    categories: ["Fantasy"],
+    transparent: false
+  },
 ];
