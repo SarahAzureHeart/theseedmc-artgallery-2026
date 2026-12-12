@@ -9,5 +9,5 @@ const steven_art_ = [
     dateAdded: "2026-12-6",
     categories: ["Animals", "Deer", "Moose""],
     transparent: false
-  },
+  }
 ];
