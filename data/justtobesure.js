@@ -30,7 +30,7 @@ const justtobesure = [
     transparent: false
   },
   {
-    image: "images/JustToBeSure (mapart by suri)/final battle.png",
+    image: "images/JustToBeSure (mapart by suri)/final-battle.png",
     title: "Final Battle",
     artist: "JustToBeSure",
     warp: "/warp mapart by suri",
