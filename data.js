@@ -31,70 +31,42 @@ const maparts = [
 
 const categoryGroups = {
   "Animals": [
-    "Bunny",
-    "Cat",
-    "Deer",
-    "Duck",
-    "Frog",
-    "Moose",
-    "Insects",
-    "Toad",
-    "Wolf"
+    "Animals", "Bunny", "Cat", "Deer", "Duck",
+    "Frog", "Moose", "Insects", "Toad", "Wolf"
   ],
 
   "Anime": [
-    "Attack on Titan",
-    "Hatsune Miku",
-    "Jujutsu Kaisen",
-    "Kiki's Delivery Service",
-    "My Neighbor Totoro",
-    "Pokemon",
-    "Ponyo",
-    "Porco Rosso",
-    "Studio Ghibli",
-    "The Secret World of Arrietty",
-    "Tokyo Ghoul"
+    "Anime", "Attack On Titan", "Hatsune Miku",
+    "Jujutsu Kaisen", "Kiki's Delivery Service",
+    "My Neighbor Totoro", "Pokemon", "Ponyo",
+    "Porco Rosso", "Studio Ghibli",
+    "The Secret World of Arrietty", "Tokyo Ghoul"
   ],
 
   "Cartoon": [
-    "Avatar",
-    "My Little Pony",
-    "Transformers"
+    "Cartoon", "Avatar", "My Little Pony", "Transformers"
   ],
 
   "Games": [
-    "Fortnite",
-    "FNAF",
-    "League of Legends",
-    "Minecraft",
-    "Warframe"
+    "Games", "Fortnite", "FNAF",
+    "League of Legends", "Minecraft", "Warframe"
   ],
 
   "Genre": [
-    "Fantasy",
-    "Horror",
-    "Music",
-    "Nature",
-    "Ocean"
+    "Fantasy", "Horror", "Music", "Nature", "Ocean"
   ],
 
   "Food & Drinks": [
-    "Bakery",
-    "Drinks"
+    "Food", "Drinks", "Bakery"
   ],
 
   "Movies": [
-    "Batman",
-    "Star Wars"
+    "Movies", "Batman", "Star Wars"
   ],
 
   "Misc": [
-    "Art",
-    "Crates",
-    "Fishing",
-    "Illusions",
-    "Mythology",
-    "Signs"
+    "Misc", "Art", "Crates", "Fishing",
+    "Illusions", "Mythology", "Signs"
   ]
 };
 
@@ -115,7 +87,9 @@ const mapartCount = document.getElementById("mapartCount");
 const lightbox = document.getElementById("lightbox");
 const lightboxImg = document.getElementById("lightbox-img");
 
-// ===== NEW BADGE =====
+// ==========================
+// NEW BADGE
+// ==========================
 
 function markNewMaparts() {
   const today = new Date();
@@ -124,7 +98,7 @@ function markNewMaparts() {
     if (!a.dateAdded) return;
 
     const diff = (today - new Date(a.dateAdded)) / (1000 * 60 * 60 * 24);
-    a.newest = diff <= 7;
+    a.newest = diff >= 0 && diff <= 7;
   });
 }
 
@@ -133,14 +107,10 @@ function markNewMaparts() {
 // ==========================
 
 function populateFilters() {
-  const artists = [...new Set(maparts.map(a => a.artist))];
-  const warps = [...new Set(maparts.map(a => a.warp))];
+  const artists = [...new Set(maparts.map(a => a.artist))].sort();
+  const warps = [...new Set(maparts.map(a => a.warp))].sort();
 
-  const categories = [
-    ...new Set(maparts.flatMap(a => a.categories || []))
-  ];
-
-  // Artist filter
+  // Populate artist filter
   artists.forEach(a => {
     const opt = document.createElement("option");
     opt.value = a;
@@ -148,7 +118,7 @@ function populateFilters() {
     artistFilter.appendChild(opt);
   });
 
-  // Warp filter
+  // Populate warp filter
   warps.forEach(w => {
     const opt = document.createElement("option");
     opt.value = w;
@@ -156,35 +126,28 @@ function populateFilters() {
     warpFilter.appendChild(opt);
   });
 
-  // ===== CATEGORY SIDEBAR =====
+  // Collect existing categories
+  const existingCategories = new Set(
+    maparts.flatMap(a => a.categories || [])
+  );
 
+  // Build sidebar groups
   categoryFilters.innerHTML = "";
 
   const assignedCategories = new Set();
 
-  Object.entries(categoryGroups).forEach(([groupName, subcategories]) => {
-    const availableCategories = subcategories.filter(category =>
-      categories.includes(category)
-    );
-
-    availableCategories.forEach(category => {
-      assignedCategories.add(category);
-    });
-
-    // Don't display empty groups
-    if (availableCategories.length === 0) return;
-
+  Object.entries(categoryGroups).forEach(([groupName, categories], index) => {
     const group = document.createElement("div");
     group.className = "category-group";
 
     const heading = document.createElement("button");
     heading.className = "category-group-toggle";
     heading.type = "button";
-    heading.setAttribute("aria-expanded", "false");
+    heading.setAttribute("aria-expanded", index === 0 ? "true" : "false");
 
     const arrow = document.createElement("span");
     arrow.className = "category-arrow";
-    arrow.textContent = "▶";
+    arrow.textContent = index === 0 ? "▼" : "▶";
 
     const title = document.createElement("span");
     title.className = "category-group-title";
@@ -192,23 +155,22 @@ function populateFilters() {
 
     const count = document.createElement("span");
     count.className = "category-group-count";
-    count.textContent = availableCategories.length;
+
+    const subcategories = document.createElement("div");
+    subcategories.className = "category-subcategories";
+
+    if (index !== 0) {
+      subcategories.hidden = true;
+    }
 
     heading.append(arrow, title, count);
 
-    const subcategoryList = document.createElement("div");
-    subcategoryList.className = "subcategory-list";
-    subcategoryList.hidden = true;
+    categories.forEach(category => {
+      assignedCategories.add(category);
 
-    heading.onclick = () => {
-      const isExpanded = heading.getAttribute("aria-expanded") === "true";
+      // Only show categories that actually exist in the collection
+      if (!existingCategories.has(category)) return;
 
-      heading.setAttribute("aria-expanded", String(!isExpanded));
-      subcategoryList.hidden = isExpanded;
-      group.classList.toggle("expanded", !isExpanded);
-    };
-
-    availableCategories.forEach(category => {
       const chip = document.createElement("div");
       chip.className = "chip";
       chip.textContent = category;
@@ -216,40 +178,48 @@ function populateFilters() {
       chip.setAttribute("tabindex", "0");
       chip.setAttribute("aria-pressed", "false");
 
-      const toggleCategory = () => {
+      const toggleChip = () => {
         chip.classList.toggle("active");
-
         chip.setAttribute(
           "aria-pressed",
-          String(chip.classList.contains("active"))
+          chip.classList.contains("active")
         );
-
         filterGallery();
       };
 
-      chip.onclick = toggleCategory;
+      chip.onclick = toggleChip;
 
       chip.onkeydown = event => {
         if (event.key === "Enter" || event.key === " ") {
           event.preventDefault();
-          toggleCategory();
+          toggleChip();
         }
       };
 
-      subcategoryList.appendChild(chip);
+      subcategories.appendChild(chip);
     });
 
-    group.append(heading, subcategoryList);
+    count.textContent = `${subcategories.children.length}`;
+
+    heading.onclick = () => {
+      const isExpanded = heading.getAttribute("aria-expanded") === "true";
+
+      heading.setAttribute("aria-expanded", String(!isExpanded));
+      subcategories.hidden = isExpanded;
+      arrow.textContent = isExpanded ? "▶" : "▼";
+    };
+
+    group.append(heading, subcategories);
+
     categoryFilters.appendChild(group);
   });
 
-  // ===== UNASSIGNED CATEGORIES =====
-
-  const otherCategories = categories
+  // Put any categories not listed above into Other
+  const unassigned = [...existingCategories]
     .filter(category => !assignedCategories.has(category))
     .sort();
 
-  if (otherCategories.length > 0) {
+  if (unassigned.length) {
     const group = document.createElement("div");
     group.className = "category-group";
 
@@ -268,23 +238,13 @@ function populateFilters() {
 
     const count = document.createElement("span");
     count.className = "category-group-count";
-    count.textContent = otherCategories.length;
+    count.textContent = unassigned.length;
 
-    heading.append(arrow, title, count);
+    const subcategories = document.createElement("div");
+    subcategories.className = "category-subcategories";
+    subcategories.hidden = true;
 
-    const subcategoryList = document.createElement("div");
-    subcategoryList.className = "subcategory-list";
-    subcategoryList.hidden = true;
-
-    heading.onclick = () => {
-      const isExpanded = heading.getAttribute("aria-expanded") === "true";
-
-      heading.setAttribute("aria-expanded", String(!isExpanded));
-      subcategoryList.hidden = isExpanded;
-      group.classList.toggle("expanded", !isExpanded);
-    };
-
-    otherCategories.forEach(category => {
+    unassigned.forEach(category => {
       const chip = document.createElement("div");
       chip.className = "chip";
       chip.textContent = category;
@@ -292,30 +252,36 @@ function populateFilters() {
       chip.setAttribute("tabindex", "0");
       chip.setAttribute("aria-pressed", "false");
 
-      const toggleCategory = () => {
+      const toggleChip = () => {
         chip.classList.toggle("active");
-
         chip.setAttribute(
           "aria-pressed",
-          String(chip.classList.contains("active"))
+          chip.classList.contains("active")
         );
-
         filterGallery();
       };
 
-      chip.onclick = toggleCategory;
+      chip.onclick = toggleChip;
 
       chip.onkeydown = event => {
         if (event.key === "Enter" || event.key === " ") {
           event.preventDefault();
-          toggleCategory();
+          toggleChip();
         }
       };
 
-      subcategoryList.appendChild(chip);
+      subcategories.appendChild(chip);
     });
 
-    group.append(heading, subcategoryList);
+    heading.onclick = () => {
+      const isExpanded = heading.getAttribute("aria-expanded") === "true";
+
+      heading.setAttribute("aria-expanded", String(!isExpanded));
+      subcategories.hidden = isExpanded;
+      arrow.textContent = isExpanded ? "▶" : "▼";
+    };
+
+    group.append(heading, subcategories);
     categoryFilters.appendChild(group);
   }
 }
@@ -414,7 +380,9 @@ function filterGallery() {
     (!warp || a.warp === warp) &&
     (
       selectedCategories.length === 0 ||
-      selectedCategories.some(cat => (a.categories || []).includes(cat))
+      selectedCategories.some(cat =>
+        (a.categories || []).includes(cat)
+      )
     ) &&
     (
       !bg ||
@@ -432,7 +400,9 @@ function filterGallery() {
   }
 
   if (sort === "newest") {
-    filtered.reverse();
+    filtered.sort((a, b) =>
+      new Date(b.dateAdded || 0) - new Date(a.dateAdded || 0)
+    );
   }
 
   renderGallery(filtered);
