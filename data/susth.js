@@ -1,6 +1,6 @@
 const susth = [
   {
-    image: "images/susth (mapart by susth/untitled-1-susth.png",
+    image: "images/susth (mapart by susths/untitled-1-susth.png",
     title: "Untitled 001",
     artist: "susth",
     warp: "/warp mapart by susth",
@@ -10,7 +10,7 @@ const susth = [
     transparent: false
   },
   {
-    image: "images/susth (mapart by susth/untitled-2-susth.png",
+    image: "images/susth (mapart by susths/untitled-2-susth.png",
     title: "Untitled 002",
     artist: "susth",
     warp: "/warp mapart by susth",
@@ -20,7 +20,7 @@ const susth = [
     transparent: false
   },
   {
-    image: "images/susth (mapart by susth/untitled-3-susth.png",
+    image: "images/susth (mapart by susths/untitled-3-susth.png",
     title: "Untitled 003",
     artist: "susth",
     warp: "/warp mapart by susth",
@@ -30,7 +30,7 @@ const susth = [
     transparent: false
   },
   {
-    image: "images/susth (mapart by susth/untitled-4-susth.png",
+    image: "images/susth (mapart by susths/untitled-4-susth.png",
     title: "Untitled 004",
     artist: "susth",
     warp: "/warp mapart by susth",
@@ -40,7 +40,7 @@ const susth = [
     transparent: false
   },
   {
-    image: "images/susth (mapart by susth/untitled-5-susth.png",
+    image: "images/susth (mapart by susths/untitled-5-susth.png",
     title: "Untitled 005",
     artist: "susth",
     warp: "/warp mapart by susth",
@@ -50,7 +50,7 @@ const susth = [
     transparent: false
   },
   {
-    image: "images/susth (mapart by susth/untitled-6-susth.png",
+    image: "images/susth (mapart by susths/untitled-6-susth.png",
     title: "Untitled 006",
     artist: "susth",
     warp: "/warp mapart by susth",
@@ -60,7 +60,7 @@ const susth = [
     transparent: false
   },
   {
-    image: "images/susth (mapart by susth/untitled-7-susth.png",
+    image: "images/susth (mapart by susths/untitled-7-susth.png",
     title: "Untitled 007",
     artist: "susth",
     warp: "/warp mapart by susth",
@@ -70,7 +70,7 @@ const susth = [
     transparent: false
   },
   {
-    image: "images/susth (mapart by susth/untitled-8-susth.png",
+    image: "images/susth (mapart by susths/untitled-8-susth.png",
     title: "Untitled 008",
     artist: "susth",
     warp: "/warp mapart by susth",
@@ -80,7 +80,7 @@ const susth = [
     transparent: false
   },
   {
-    image: "images/susth (mapart by susth/untitled-9-susth.png",
+    image: "images/susth (mapart by susths/untitled-9-susth.png",
     title: "Untitled 009",
     artist: "susth",
     warp: "/warp mapart by susth",
@@ -90,7 +90,7 @@ const susth = [
     transparent: false
   },
   {
-    image: "images/susth (mapart by susth/untitled-10-susth.png",
+    image: "images/susth (mapart by susths/untitled-10-susth.png",
     title: "Untitled 010",
     artist: "susth",
     warp: "/warp mapart by susth",
