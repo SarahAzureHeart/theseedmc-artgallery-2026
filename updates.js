@@ -7,7 +7,7 @@ const galleryUpdates = [
   date: "2026-12-12",
   title: "Added New Artists",
   type: "NEW",
-  description: "Added LavishLemons, StillNotLydia, Susth Maparts"
+  description: "Added LavishLemons, StillNotLydia, and Susth"
   },
   {
     date: "2026-12-12",
