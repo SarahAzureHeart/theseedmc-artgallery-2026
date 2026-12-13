@@ -143,7 +143,7 @@ function populateFilters() {
     const heading = document.createElement("button");
     heading.className = "category-group-toggle";
     heading.type = "button";
-    heading.setAttribute("aria-expanded", index === 0 ? "true" : "false");
+    heading.setAttribute("aria-expanded", "false");
 
     const arrow = document.createElement("span");
     arrow.className = "category-arrow";
@@ -159,9 +159,7 @@ function populateFilters() {
     const subcategories = document.createElement("div");
     subcategories.className = "category-subcategories";
 
-    if (index !== 0) {
-      subcategories.hidden = true;
-    }
+    subcategories.hidden = true;
 
     heading.append(arrow, title, count);
 
