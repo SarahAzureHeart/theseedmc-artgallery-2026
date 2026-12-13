@@ -1,3 +1,4 @@
+
 // ===== MAPART COLLECTIONS =====
 const maparts = [
   ...aftonyeager,
@@ -26,6 +27,7 @@ const maparts = [
 
 // ==========================
 // DOM
+// ==========================
 const gallery = document.getElementById("gallery");
 const searchInput = document.getElementById("search");
 const sizeFilter = document.getElementById("sizeFilter");
@@ -42,19 +44,24 @@ const lightboxImg = document.getElementById("lightbox-img");
 // ===== NEW BADGE =====
 function markNewMaparts() {
   const today = new Date();
+
   maparts.forEach(a => {
     if (!a.dateAdded) return;
+
     const diff = (today - new Date(a.dateAdded)) / (1000 * 60 * 60 * 24);
     a.newest = diff <= 7;
   });
 }
-  
+
 // ===== FILTER SETUP =====
 function populateFilters() {
   const artists = [...new Set(maparts.map(a => a.artist))];
   const warps = [...new Set(maparts.map(a => a.warp))];
-  const categories = [...new Set(maparts.flatMap(a => a.categories || []))].sort();
+  const categories = [...new Set(
+    maparts.flatMap(a => a.categories || [])
+  )].sort();
 
+  // Populate artist filter
   artists.forEach(a => {
     const opt = document.createElement("option");
     opt.value = a;
@@ -62,6 +69,7 @@ function populateFilters() {
     artistFilter.appendChild(opt);
   });
 
+  // Populate warp filter
   warps.forEach(w => {
     const opt = document.createElement("option");
     opt.value = w;
@@ -69,9 +77,12 @@ function populateFilters() {
     warpFilter.appendChild(opt);
   });
 
-  // ===== CHIPS =====
+  // ===== CATEGORY SIDEBAR =====
+  categoryFilters.innerHTML = "";
+
   categories.forEach(c => {
     const chip = document.createElement("div");
+
     chip.className = "chip";
     chip.textContent = c;
 
@@ -93,7 +104,6 @@ function renderGallery(list) {
   }
 
   list.forEach(art => {
-
     const card = document.createElement("div");
     card.className = "card";
 
@@ -110,7 +120,7 @@ function renderGallery(list) {
         <h3>${art.title}</h3>
         <p><strong>Artist:</strong> ${art.artist}</p>
         <p>
-          <strong>Warp:</strong> 
+          <strong>Warp:</strong>
           <code>${art.warp}</code>
           ${status === "expired" ? "<span style='color:red;'> (expired)</span>" : ""}
         </p>
@@ -146,7 +156,8 @@ function renderGallery(list) {
     gallery.appendChild(card);
   });
 
-  mapartCount.textContent = `Showing ${list.length} of ${maparts.length} maparts`;
+  mapartCount.textContent =
+    `Showing ${list.length} of ${maparts.length} maparts`;
 }
 
 // ===== FILTER =====
@@ -158,19 +169,25 @@ function filterGallery() {
   const sort = sortSelect.value;
   const bg = bgFilter.value;
 
-  const selectedCategories = [...document.querySelectorAll(".chip.active")]
-    .map(c => c.textContent);
+  // Only read selected categories from the sidebar
+  const selectedCategories = [
+    ...categoryFilters.querySelectorAll(".chip.active")
+  ].map(c => c.textContent);
 
   let filtered = maparts.filter(a =>
-    (a.title.toLowerCase().includes(s) ||
-     a.artist.toLowerCase().includes(s) ||
-     a.warp.toLowerCase().includes(s)) &&
+    (
+      a.title.toLowerCase().includes(s) ||
+      a.artist.toLowerCase().includes(s) ||
+      a.warp.toLowerCase().includes(s)
+    ) &&
     (!size || a.size === size) &&
     (!artist || a.artist === artist) &&
     (!warp || a.warp === warp) &&
     (
       selectedCategories.length === 0 ||
-      selectedCategories.some(cat => (a.categories || []).includes(cat))
+      selectedCategories.some(cat =>
+        (a.categories || []).includes(cat)
+      )
     ) &&
     (
       !bg ||
@@ -179,22 +196,34 @@ function filterGallery() {
     )
   );
 
-  if (sort === "az") filtered.sort((a,b)=>a.title.localeCompare(b.title));
-  if (sort === "size") filtered.sort((a,b)=>a.size.localeCompare(b.size));
-  if (sort === "newest") filtered.reverse();
+  if (sort === "az") {
+    filtered.sort((a, b) => a.title.localeCompare(b.title));
+  }
+
+  if (sort === "size") {
+    filtered.sort((a, b) => a.size.localeCompare(b.size));
+  }
+
+  if (sort === "newest") {
+    filtered.reverse();
+  }
 
   renderGallery(filtered);
 }
 
 // ===== RESET =====
 resetBtn.onclick = () => {
-  document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
+  categoryFilters.querySelectorAll(".chip").forEach(c => {
+    c.classList.remove("active");
+  });
+
   searchInput.value = "";
   sizeFilter.value = "";
   artistFilter.value = "";
   warpFilter.value = "";
   sortSelect.value = "";
   bgFilter.value = "";
+
   renderGallery(maparts);
 };
 
@@ -233,7 +262,6 @@ themeToggle.onclick = () => {
   currentTheme = currentTheme === "dark" ? "light" : "dark";
 
   document.documentElement.setAttribute("data-theme", currentTheme);
-
   localStorage.setItem("galleryTheme", currentTheme);
 
   updateThemeButton();
