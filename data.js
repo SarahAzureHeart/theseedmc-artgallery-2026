@@ -1,4 +1,3 @@
-
 // ===== MAPART COLLECTIONS =====
 const maparts = [
   ...aftonyeager,
@@ -147,7 +146,7 @@ function populateFilters() {
 
     const arrow = document.createElement("span");
     arrow.className = "category-arrow";
-    arrow.textContent = index === 0 ? "▼" : "▶";
+    arrow.textContent = "▶";
 
     const title = document.createElement("span");
     title.className = "category-group-title";
@@ -437,6 +436,58 @@ warpFilter.onchange = filterGallery;
 sortSelect.onchange = filterGallery;
 bgFilter.onchange = filterGallery;
 
+
+// ==========================
+// GALLERY UPDATES
+// ==========================
+
+function renderUpdates() {
+  const updatesList = document.getElementById("updatesList");
+
+  if (!updatesList) return;
+
+  updatesList.innerHTML = "";
+
+  if (typeof galleryUpdates === "undefined" || !Array.isArray(galleryUpdates) || galleryUpdates.length === 0) {
+    const emptyMessage = document.createElement("p");
+    emptyMessage.className = "no-updates";
+    emptyMessage.textContent = "No updates yet.";
+    updatesList.appendChild(emptyMessage);
+    return;
+  }
+
+  [...galleryUpdates]
+    .sort((a, b) => new Date(b.date) - new Date(a.date))
+    .forEach(update => {
+      const item = document.createElement("article");
+      item.className = "update-item";
+
+      const topRow = document.createElement("div");
+      topRow.className = "update-top-row";
+
+      const type = document.createElement("span");
+      type.className = `update-type update-type-${String(update.type || "UPDATE").toLowerCase()}`;
+      type.textContent = update.type || "UPDATE";
+
+      const date = document.createElement("time");
+      date.className = "update-date";
+      date.dateTime = update.date || "";
+      date.textContent = update.date || "";
+
+      const title = document.createElement("h4");
+      title.className = "update-title";
+      title.textContent = update.title || "Gallery update";
+
+      const description = document.createElement("p");
+      description.className = "update-description";
+      description.textContent = update.description || "";
+
+      topRow.append(type, date);
+      item.append(topRow, title, description);
+      updatesList.appendChild(item);
+    });
+}
+
 // ==========================
 // INIT
 // ==========================
@@ -444,6 +495,7 @@ bgFilter.onchange = filterGallery;
 markNewMaparts();
 populateFilters();
 renderGallery(maparts);
+renderUpdates();
 
 // ==========================
 // LIGHTBOX
