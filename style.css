@@ -107,9 +107,11 @@ header button:hover {
   color: var(--text-color);
   border-radius: 10px;
   padding: 16px;
-  box-shadow: 0 0 10px rgba(0,0,0,0.15);
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.15);
   position: sticky;
   top: 20px;
+  min-width: 0;
+  box-sizing: border-box;
 }
 
 #categorySection h3 {
@@ -118,37 +120,48 @@ header button:hover {
   border-bottom: 1px solid var(--border-color);
 }
 
+/* Category list */
 #categoryFilters {
   display: flex;
   flex-direction: column;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  justify-content: flex-start;
   gap: 8px;
   margin-top: 10px;
+  width: 100%;
   max-height: 65vh;
   overflow-y: auto;
-  justify-content: flex-start;
+  overflow-x: hidden;
+  box-sizing: border-box;
 }
 
-#categoryFilters label {
-  display: flex;
-  align-items: center;
-  gap: 8px;
+/* Individual category buttons */
+#categoryFilters .chip {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 9px 12px;
+  border-radius: 20px;
   background: var(--chip-bg);
   color: var(--chip-text);
-  padding: 8px 10px;
-  border-radius: 6px;
-  cursor: pointer;
   font-size: 13px;
-  transition: background 0.2s;
+  text-align: left;
+  white-space: normal;
+  overflow-wrap: break-word;
+  cursor: pointer;
+  flex: 0 0 auto;
+  transition: background 0.2s, color 0.2s;
 }
 
-#categoryFilters label:hover {
+#categoryFilters .chip:hover {
   background: var(--chip-hover);
 }
 
-#categoryFilters input {
-  margin: 0;
-  accent-color: #ff6600;
-  cursor: pointer;
+#categoryFilters .chip.active {
+  background: #00bfff;
+  color: #fff;
 }
 
 /* ==========================
@@ -168,14 +181,14 @@ header button:hover {
   color: var(--text-color);
   border-radius: 10px;
   overflow: hidden;
-  box-shadow: 0 0 10px rgba(0,0,0,0.2);
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
   transition: transform 0.3s, box-shadow 0.3s, background 0.3s;
   position: relative;
 }
 
 .card:hover {
   transform: scale(1.05);
-  box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
 }
 
 .card img {
@@ -243,7 +256,7 @@ header button:hover {
 #lightbox {
   position: fixed;
   inset: 0;
-  background: rgba(0,0,0,0.85);
+  background: rgba(0, 0, 0, 0.85);
   display: none;
   align-items: center;
   justify-content: center;
@@ -261,73 +274,7 @@ header button:hover {
   max-width: 90%;
   max-height: 90%;
   border-radius: 8px;
-  box-shadow: 0 0 20px rgba(255,255,255,0.2);
-}
-
-/* ==========================
-   CHIPS
-   ========================== */
-
-.category-filters {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 8px;
-  margin: 10px 0;
-}
-
-.category-filters label {
-  cursor: pointer;
-}
-
-.category-filters input {
-  display: none;
-}
-
-.category-filters span {
-  display: inline-block;
-  padding: 6px 12px;
-  border-radius: 20px;
-  background: var(--chip-bg);
-  color: var(--chip-text);
-  font-size: 13px;
-  transition: all 0.2s;
-}
-
-.category-filters span:hover {
-  background: var(--chip-hover);
-}
-
-.category-filters input:checked + span {
-  background: #ff6600;
-  color: #fff;
-}
-
-.chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 10px;
-  justify-content: center;
-}
-
-.chip {
-  padding: 6px 12px;
-  border-radius: 20px;
-  background: var(--chip-bg);
-  color: var(--chip-text);
-  font-size: 13px;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.chip:hover {
-  background: var(--chip-hover);
-}
-
-.chip.active {
-  background: #00bfff;
-  color: white;
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
 }
 
 /* ==========================
@@ -359,12 +306,15 @@ header button:hover {
   #categoryFilters {
     flex-direction: row;
     flex-wrap: wrap;
+    align-items: flex-start;
     max-height: 180px;
     overflow-y: auto;
   }
 
-  #categoryFilters label {
+  #categoryFilters .chip {
     width: auto;
+    flex: 0 1 auto;
+    white-space: normal;
   }
 
   #gallery {
