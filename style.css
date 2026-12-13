@@ -366,3 +366,60 @@ header button:hover {
     gap: 15px;
   }
 }
+
+/* ==========================
+   UPDATES DROPDOWN
+   ========================== */
+
+#updatesDropdown {
+  position: relative;
+  display: inline-block;
+  z-index: 100;
+}
+
+#updatesDropdown summary {
+  display: inline-block;
+  cursor: pointer;
+  padding: 5px 10px;
+  border-radius: 6px;
+}
+
+#updatesDropdown summary:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* Scrollable updates panel */
+#updatesList {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+
+  width: 360px;
+  max-width: calc(100vw - 30px);
+  max-height: 300px;
+
+  overflow-y: auto;
+  overflow-x: hidden;
+
+  box-sizing: border-box;
+  padding: 12px;
+
+  background: var(--card-bg);
+  color: var(--text-color);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+  text-align: left;
+}
+
+/* Individual updates */
+#updatesList > * {
+  padding: 10px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+#updatesList > *:last-child {
+  border-bottom: none;
+}
