@@ -4,8 +4,10 @@
 /* ==========================
    THEME COLORS
    ========================== */
+
 :root {
   color-scheme: light;
+
   --page-bg: #e0e0e0;
   --header-bg: #3a3a3a;
   --text-color: #222;
@@ -21,6 +23,7 @@
 
 [data-theme="dark"] {
   color-scheme: dark;
+
   --page-bg: #171717;
   --header-bg: #252525;
   --text-color: #eee;
@@ -35,11 +38,8 @@
 }
 
 /* ==========================
-   GENERAL / HEADER
+   GENERAL
    ========================== */
-* {
-  box-sizing: border-box;
-}
 
 body {
   font-family: Arial, sans-serif;
@@ -54,14 +54,9 @@ header {
   text-align: center;
   padding: 20px;
   background: var(--header-bg);
-  color: var(--header-text);
 }
 
-header h1 {
-  margin: 0 0 12px;
-  color: var(--header-text);
-}
-
+header h1,
 header p {
   color: var(--header-text);
 }
@@ -94,7 +89,12 @@ header button:hover {
 }
 
 /* ==========================
-   UPDATES DROPDOWN
+   GALLERY LAYOUT
    ========================== */
-#updatesDropdown {
+
+.gallery-layout {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: 20px;
+  padding: 20px;
 
