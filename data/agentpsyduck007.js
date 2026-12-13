@@ -27,7 +27,7 @@ const agentpsyduck007 = [
     warp: "/warp mapart by suri",
     size: "2x3",
     dateAdded: "2026-12-6",
-    categories: ["Character", "FNAF"],
+    categories: ["Character", "FNAF", "Games"],
     transparent: false
   },
   {
