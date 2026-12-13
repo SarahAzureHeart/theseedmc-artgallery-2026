@@ -26,8 +26,82 @@ const maparts = [
 ];
 
 // ==========================
+// CATEGORY GROUPS
+// ==========================
+
+const categoryGroups = {
+  "Animals": [
+    "Bunny",
+    "Cat",
+    "Deer",
+    "Duck",
+    "Frog",
+    "Moose",
+    "Insects",
+    "Toad",
+    "Wolf"
+  ],
+
+  "Anime": [
+    "Attack on Titan",
+    "Hatsune Miku",
+    "Jujutsu Kaisen",
+    "Kiki's Delivery Service",
+    "My Neighbor Totoro",
+    "Pokemon",
+    "Ponyo",
+    "Porco Rosso",
+    "Studio Ghibli",
+    "The Secret World of Arrietty",
+    "Tokyo Ghoul"
+  ],
+
+  "Cartoon": [
+    "Avatar",
+    "My Little Pony",
+    "Transformers"
+  ],
+
+  "Games": [
+    "Fortnite",
+    "FNAF",
+    "League of Legends",
+    "Minecraft",
+    "Warframe"
+  ],
+
+  "Genre": [
+    "Fantasy",
+    "Horror",
+    "Music",
+    "Nature",
+    "Ocean"
+  ],
+
+  "Food & Drinks": [
+    "Bakery",
+    "Drinks"
+  ],
+
+  "Movies": [
+    "Batman",
+    "Star Wars"
+  ],
+
+  "Misc": [
+    "Art",
+    "Crates",
+    "Fishing",
+    "Illusions",
+    "Mythology",
+    "Signs"
+  ]
+};
+
+// ==========================
 // DOM
 // ==========================
+
 const gallery = document.getElementById("gallery");
 const searchInput = document.getElementById("search");
 const sizeFilter = document.getElementById("sizeFilter");
@@ -42,6 +116,7 @@ const lightbox = document.getElementById("lightbox");
 const lightboxImg = document.getElementById("lightbox-img");
 
 // ===== NEW BADGE =====
+
 function markNewMaparts() {
   const today = new Date();
 
@@ -53,15 +128,19 @@ function markNewMaparts() {
   });
 }
 
-// ===== FILTER SETUP =====
+// ==========================
+// FILTER SETUP
+// ==========================
+
 function populateFilters() {
   const artists = [...new Set(maparts.map(a => a.artist))];
   const warps = [...new Set(maparts.map(a => a.warp))];
-  const categories = [...new Set(
-    maparts.flatMap(a => a.categories || [])
-  )].sort();
 
-  // Populate artist filter
+  const categories = [
+    ...new Set(maparts.flatMap(a => a.categories || []))
+  ];
+
+  // Artist filter
   artists.forEach(a => {
     const opt = document.createElement("option");
     opt.value = a;
@@ -69,7 +148,7 @@ function populateFilters() {
     artistFilter.appendChild(opt);
   });
 
-  // Populate warp filter
+  // Warp filter
   warps.forEach(w => {
     const opt = document.createElement("option");
     opt.value = w;
@@ -78,24 +157,173 @@ function populateFilters() {
   });
 
   // ===== CATEGORY SIDEBAR =====
+
   categoryFilters.innerHTML = "";
 
-  categories.forEach(c => {
-    const chip = document.createElement("div");
+  const assignedCategories = new Set();
 
-    chip.className = "chip";
-    chip.textContent = c;
+  Object.entries(categoryGroups).forEach(([groupName, subcategories]) => {
+    const availableCategories = subcategories.filter(category =>
+      categories.includes(category)
+    );
 
-    chip.onclick = () => {
-      chip.classList.toggle("active");
-      filterGallery();
+    availableCategories.forEach(category => {
+      assignedCategories.add(category);
+    });
+
+    // Don't display empty groups
+    if (availableCategories.length === 0) return;
+
+    const group = document.createElement("div");
+    group.className = "category-group";
+
+    const heading = document.createElement("button");
+    heading.className = "category-group-toggle";
+    heading.type = "button";
+    heading.setAttribute("aria-expanded", "false");
+
+    const arrow = document.createElement("span");
+    arrow.className = "category-arrow";
+    arrow.textContent = "▶";
+
+    const title = document.createElement("span");
+    title.className = "category-group-title";
+    title.textContent = groupName;
+
+    const count = document.createElement("span");
+    count.className = "category-group-count";
+    count.textContent = availableCategories.length;
+
+    heading.append(arrow, title, count);
+
+    const subcategoryList = document.createElement("div");
+    subcategoryList.className = "subcategory-list";
+    subcategoryList.hidden = true;
+
+    heading.onclick = () => {
+      const isExpanded = heading.getAttribute("aria-expanded") === "true";
+
+      heading.setAttribute("aria-expanded", String(!isExpanded));
+      subcategoryList.hidden = isExpanded;
+      group.classList.toggle("expanded", !isExpanded);
     };
 
-    categoryFilters.appendChild(chip);
+    availableCategories.forEach(category => {
+      const chip = document.createElement("div");
+      chip.className = "chip";
+      chip.textContent = category;
+      chip.setAttribute("role", "button");
+      chip.setAttribute("tabindex", "0");
+      chip.setAttribute("aria-pressed", "false");
+
+      const toggleCategory = () => {
+        chip.classList.toggle("active");
+
+        chip.setAttribute(
+          "aria-pressed",
+          String(chip.classList.contains("active"))
+        );
+
+        filterGallery();
+      };
+
+      chip.onclick = toggleCategory;
+
+      chip.onkeydown = event => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          toggleCategory();
+        }
+      };
+
+      subcategoryList.appendChild(chip);
+    });
+
+    group.append(heading, subcategoryList);
+    categoryFilters.appendChild(group);
   });
+
+  // ===== UNASSIGNED CATEGORIES =====
+
+  const otherCategories = categories
+    .filter(category => !assignedCategories.has(category))
+    .sort();
+
+  if (otherCategories.length > 0) {
+    const group = document.createElement("div");
+    group.className = "category-group";
+
+    const heading = document.createElement("button");
+    heading.className = "category-group-toggle";
+    heading.type = "button";
+    heading.setAttribute("aria-expanded", "false");
+
+    const arrow = document.createElement("span");
+    arrow.className = "category-arrow";
+    arrow.textContent = "▶";
+
+    const title = document.createElement("span");
+    title.className = "category-group-title";
+    title.textContent = "Other";
+
+    const count = document.createElement("span");
+    count.className = "category-group-count";
+    count.textContent = otherCategories.length;
+
+    heading.append(arrow, title, count);
+
+    const subcategoryList = document.createElement("div");
+    subcategoryList.className = "subcategory-list";
+    subcategoryList.hidden = true;
+
+    heading.onclick = () => {
+      const isExpanded = heading.getAttribute("aria-expanded") === "true";
+
+      heading.setAttribute("aria-expanded", String(!isExpanded));
+      subcategoryList.hidden = isExpanded;
+      group.classList.toggle("expanded", !isExpanded);
+    };
+
+    otherCategories.forEach(category => {
+      const chip = document.createElement("div");
+      chip.className = "chip";
+      chip.textContent = category;
+      chip.setAttribute("role", "button");
+      chip.setAttribute("tabindex", "0");
+      chip.setAttribute("aria-pressed", "false");
+
+      const toggleCategory = () => {
+        chip.classList.toggle("active");
+
+        chip.setAttribute(
+          "aria-pressed",
+          String(chip.classList.contains("active"))
+        );
+
+        filterGallery();
+      };
+
+      chip.onclick = toggleCategory;
+
+      chip.onkeydown = event => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          toggleCategory();
+        }
+      };
+
+      subcategoryList.appendChild(chip);
+    });
+
+    group.append(heading, subcategoryList);
+    categoryFilters.appendChild(group);
+  }
 }
 
-// ===== RENDER =====
+// ==========================
+// RENDER
+// ==========================
+
 function renderGallery(list) {
   gallery.innerHTML = "";
 
@@ -109,7 +337,6 @@ function renderGallery(list) {
 
     const status = art.status || "active";
 
-    // ===== TRANSPARENCY LABEL =====
     const transparencyLabel = art.transparent
       ? "Transparent"
       : "Not transparent";
@@ -160,7 +387,10 @@ function renderGallery(list) {
     `Showing ${list.length} of ${maparts.length} maparts`;
 }
 
-// ===== FILTER =====
+// ==========================
+// FILTER
+// ==========================
+
 function filterGallery() {
   const s = searchInput.value.toLowerCase();
   const size = sizeFilter.value;
@@ -169,7 +399,6 @@ function filterGallery() {
   const sort = sortSelect.value;
   const bg = bgFilter.value;
 
-  // Only read selected categories from the sidebar
   const selectedCategories = [
     ...categoryFilters.querySelectorAll(".chip.active")
   ].map(c => c.textContent);
@@ -185,9 +414,7 @@ function filterGallery() {
     (!warp || a.warp === warp) &&
     (
       selectedCategories.length === 0 ||
-      selectedCategories.some(cat =>
-        (a.categories || []).includes(cat)
-      )
+      selectedCategories.some(cat => (a.categories || []).includes(cat))
     ) &&
     (
       !bg ||
@@ -211,10 +438,14 @@ function filterGallery() {
   renderGallery(filtered);
 }
 
-// ===== RESET =====
+// ==========================
+// RESET
+// ==========================
+
 resetBtn.onclick = () => {
-  categoryFilters.querySelectorAll(".chip").forEach(c => {
-    c.classList.remove("active");
+  categoryFilters.querySelectorAll(".chip").forEach(chip => {
+    chip.classList.remove("active");
+    chip.setAttribute("aria-pressed", "false");
   });
 
   searchInput.value = "";
@@ -227,7 +458,10 @@ resetBtn.onclick = () => {
   renderGallery(maparts);
 };
 
-// ===== EVENTS =====
+// ==========================
+// EVENTS
+// ==========================
+
 searchInput.oninput = filterGallery;
 sizeFilter.onchange = filterGallery;
 artistFilter.onchange = filterGallery;
@@ -235,18 +469,26 @@ warpFilter.onchange = filterGallery;
 sortSelect.onchange = filterGallery;
 bgFilter.onchange = filterGallery;
 
-// ===== INIT =====
+// ==========================
+// INIT
+// ==========================
+
 markNewMaparts();
 populateFilters();
 renderGallery(maparts);
 
-// ===== LIGHTBOX =====
+// ==========================
+// LIGHTBOX
+// ==========================
+
 lightbox.onclick = () => lightbox.classList.remove("show");
 
-// ===== LIGHT / DARK MODE =====
+// ==========================
+// LIGHT / DARK MODE
+// ==========================
+
 const themeToggle = document.getElementById("themeToggle");
 
-// Load saved theme
 let currentTheme = localStorage.getItem("galleryTheme") || "light";
 
 document.documentElement.setAttribute("data-theme", currentTheme);
