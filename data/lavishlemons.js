@@ -1,5 +1,5 @@
 
-const LavishLemons = [
+const lavishlemons = [
   {
     image: "images/LavishLemons (mapart by lemon)/cat.png",
     title: "Cat",
