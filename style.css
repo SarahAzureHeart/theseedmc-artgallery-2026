@@ -19,8 +19,6 @@
   --border-color: #ddd;
 }
 
-/* ===== DARK MODE ===== */
-
 [data-theme="dark"] {
   color-scheme: dark;
 
@@ -89,6 +87,71 @@ header button:hover {
 }
 
 /* ==========================
+   GALLERY LAYOUT
+   ========================== */
+
+.gallery-layout {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 20px;
+  padding: 20px;
+  align-items: start;
+}
+
+/* ==========================
+   CATEGORY SIDEBAR
+   ========================== */
+
+#categorySection {
+  background: var(--card-bg);
+  color: var(--text-color);
+  border-radius: 10px;
+  padding: 16px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.15);
+  position: sticky;
+  top: 20px;
+}
+
+#categorySection h3 {
+  margin: 0 0 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+#categoryFilters {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 10px;
+  max-height: 65vh;
+  overflow-y: auto;
+  justify-content: flex-start;
+}
+
+#categoryFilters label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--chip-bg);
+  color: var(--chip-text);
+  padding: 8px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13px;
+  transition: background 0.2s;
+}
+
+#categoryFilters label:hover {
+  background: var(--chip-hover);
+}
+
+#categoryFilters input {
+  margin: 0;
+  accent-color: #ff6600;
+  cursor: pointer;
+}
+
+/* ==========================
    GALLERY
    ========================== */
 
@@ -96,7 +159,8 @@ header button:hover {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
   gap: 20px;
-  padding: 20px;
+  padding: 0;
+  min-width: 0;
 }
 
 .card {
@@ -201,7 +265,7 @@ header button:hover {
 }
 
 /* ==========================
-   CATEGORY FILTERS
+   CHIPS
    ========================== */
 
 .category-filters {
@@ -238,29 +302,6 @@ header button:hover {
   background: #ff6600;
   color: #fff;
 }
-
-#categoryFilters {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-top: 10px;
-  justify-content: center;
-}
-
-#categoryFilters label {
-  background: var(--chip-bg);
-  color: var(--chip-text);
-  padding: 6px 10px;
-  border-radius: 6px;
-  cursor: pointer;
-  font-size: 13px;
-}
-
-#categoryFilters input {
-  margin-right: 5px;
-}
-
-/* ===== CHIPS ===== */
 
 .chips {
   display: flex;
@@ -305,9 +346,29 @@ header button:hover {
     margin-bottom: 8px;
   }
 
+  .gallery-layout {
+    grid-template-columns: 1fr;
+    gap: 15px;
+    padding: 15px;
+  }
+
+  #categorySection {
+    position: static;
+  }
+
+  #categoryFilters {
+    flex-direction: row;
+    flex-wrap: wrap;
+    max-height: 180px;
+    overflow-y: auto;
+  }
+
+  #categoryFilters label {
+    width: auto;
+  }
+
   #gallery {
     grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
     gap: 15px;
-    padding: 15px;
   }
 }
