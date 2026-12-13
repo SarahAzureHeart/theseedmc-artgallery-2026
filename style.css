@@ -4,10 +4,8 @@
 /* ==========================
    THEME COLORS
    ========================== */
-
 :root {
   color-scheme: light;
-
   --page-bg: #e0e0e0;
   --header-bg: #3a3a3a;
   --text-color: #222;
@@ -23,7 +21,6 @@
 
 [data-theme="dark"] {
   color-scheme: dark;
-
   --page-bg: #171717;
   --header-bg: #252525;
   --text-color: #eee;
@@ -38,8 +35,11 @@
 }
 
 /* ==========================
-   GENERAL
+   GENERAL / HEADER
    ========================== */
+* {
+  box-sizing: border-box;
+}
 
 body {
   font-family: Arial, sans-serif;
@@ -54,9 +54,14 @@ header {
   text-align: center;
   padding: 20px;
   background: var(--header-bg);
+  color: var(--header-text);
 }
 
-header h1,
+header h1 {
+  margin: 0 0 12px;
+  color: var(--header-text);
+}
+
 header p {
   color: var(--header-text);
 }
@@ -91,106 +96,5 @@ header button:hover {
 /* ==========================
    UPDATES DROPDOWN
    ========================== */
-
 #updatesDropdown {
-  display: inline-block;
-  position: relative;
-  vertical-align: middle;
-  margin: 5px 3px;
-  text-align: left;
-  z-index: 20;
-}
-
-#updatesDropdown summary {
-  list-style: none;
-  cursor: pointer;
-  padding: 10px 14px;
-  border-radius: 6px;
-  background: #ff6600;
-  color: #fff;
-  font-size: 14px;
-  font-weight: bold;
-  user-select: none;
-}
-
-#updatesDropdown summary::-webkit-details-marker {
-  display: none;
-}
-
-#updatesDropdown summary::after {
-  content: " ▼";
-  font-size: 10px;
-}
-
-#updatesDropdown[open] summary::after {
-  content: " ▲";
-}
-
-#updatesDropdown summary:hover {
-  background: #ff8533;
-}
-
-#updatesList {
-  position: absolute;
-  top: calc(100% + 8px);
-  right: 0;
-  width: min(360px, calc(100vw - 40px));
-  max-height: 360px;
-  overflow-y: auto;
-  overflow-x: hidden;
-  padding: 10px;
-  box-sizing: border-box;
-  border-radius: 10px;
-  background: var(--card-bg);
-  color: var(--text-color);
-  border: 1px solid var(--border-color);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
-}
-
-.update-item {
-  padding: 10px 4px 12px;
-  border-bottom: 1px solid var(--border-color);
-}
-
-.update-item:last-child {
-  border-bottom: none;
-}
-
-.update-top-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  margin-bottom: 7px;
-}
-
-.update-type {
-  display: inline-block;
-  padding: 3px 7px;
-  border-radius: 4px;
-  background: #00a6d6;
-  color: #fff;
-  font-size: 10px;
-  font-weight: bold;
-  letter-spacing: 0.4px;
-}
-
-.update-type-new {
-  background: #269b59;
-}
-
-.update-type-artist {
-  background: #8757c5;
-}
-
-.update-type-fix {
-  background: #d15b45;
-}
-
-.update-type-news {
-  background: #3478c8;
-}
-
-.update-type-update {
-  background: #d17b24;
 
