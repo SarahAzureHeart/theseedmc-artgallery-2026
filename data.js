@@ -7,6 +7,7 @@ const maparts = [
   ...c0rr0sivep33,
   ...dionysus27,
   ...justtobesure,
+  ...lavishlemons,
   ...lean9680,
   ...legoewok,
   ...pinkphyriz,
