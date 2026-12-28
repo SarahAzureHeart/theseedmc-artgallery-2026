@@ -62,10 +62,12 @@ const categoryGroups = {
   "Movies": [
     "Movies", "Batman", "Star Wars"
   ],
-
+  
   "Misc": [
-    "Misc", "Art", "Crates", "Fishing",
-    "Illusions", "Mythology", "Signs"
+  "Misc", "Art", "Christmas", "Crates", "Fall",
+  "Fishing", "Heart", "Illusions", "LGBTQ",
+  "Mythology", "Number", "Ornaments", "Signs",
+  "Wreath"
   ]
 };
 
