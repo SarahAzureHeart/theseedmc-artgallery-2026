@@ -1,4 +1,4 @@
-const Thor_Jacob9999 = [
+const thor_jacob9999 = [
   { image: "images/Thor_Jacob9999 (mapart by thor)/0.png", title: "0", artist: "Thor_Jacob9999", warp: "/warp mapart by thor", size: "1x1", dateAdded: "2026-12-27", categories: ["Number"], transparent: false },
   { image: "images/Thor_Jacob9999 (mapart by thor)/1.png", title: "1", artist: "Thor_Jacob9999", warp: "/warp mapart by thor", size: "1x1", dateAdded: "2026-12-27", categories: ["Number"], transparent: false },
   { image: "images/Thor_Jacob9999 (mapart by thor)/2.png", title: "2", artist: "Thor_Jacob9999", warp: "/warp mapart by thor", size: "1x1", dateAdded: "2026-12-27", categories: ["Number"], transparent: false },
