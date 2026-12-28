@@ -4,6 +4,13 @@
 
 const galleryUpdates = [
   {
+    date: "2026-12-27",
+    title: "Added New Artist",
+    type: "NEW",
+    description:
+      "Added Thor_Jacob9999."
+  },
+  {
   date: "2026-12-12",
   title: "Added New Artists",
   type: "NEW",
